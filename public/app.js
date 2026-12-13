@@ -27,7 +27,8 @@ function curve(ladder, budget, yours) {
   pts.forEach((r) => {
     const me = yours && r.sizeUsd === yours.sizeUsd;
     s += '<circle cx="' + X(Math.log10(r.sizeUsd)) + '" cy="' + Y(r.roundTripPct) + '" r="' + (me ? 6 : 3.5) + '" fill="' + (me ? "#fff" : "#8dc63f") + '"/>';
-    s += '<text x="' + X(Math.log10(r.sizeUsd)) + '" y="' + (H - 10) + '" fill="#8b98a9" font-size="10.5" text-anchor="middle">' + big(r.sizeUsd).replace(".0K", "K") + '</text>';
+    const anc = r === pts[pts.length - 1] ? "end" : r === pts[0] ? "start" : "middle";
+    s += '<text x="' + X(Math.log10(r.sizeUsd)) + '" y="' + (H - 10) + '" fill="#8b98a9" font-size="10.5" text-anchor="' + anc + '">' + big(r.sizeUsd).replace(".0K", "K").replace("$100.00", "$100") + '</text>';
   });
   s += '<text x="6" y="16" fill="#8b98a9" font-size="11">round-trip cost %</text></svg>';
   return s;
