@@ -1,0 +1,15 @@
+{
+  "name": "exitwise",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Know your exit before you enter: real Jupiter round-trip costs vs CoinGecko prices for any Solana token, plus a wallet exit audit.",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "smoke": "node --env-file-if-exists=.env scripts/smoke.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "license": "MIT"
+}
