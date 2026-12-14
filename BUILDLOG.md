@@ -52,3 +52,32 @@ CoinGecko calls 32 non-200 2 median ms 190 | Jupiter quotes 132 non-200 2
 
 ## Security
 - API key only in `.env` (gitignored). The code reads it from `process.env` and logs only endpoint paths, status and timing. `.env.example` has a placeholder.
+
+
+## 2026-12-14 07:47 UTC (16:47 KST): Post 2 video runs
+- JUP $10K round trip 0.40%, largest inside 1% $43.0K. WIF $10K 1.65%, largest inside 1% $4.3K. WIF 24h volume $132.2K, so $10K was 7.56% of a day.
+- The Dec 13 finding (tiny sells beating the CoinGecko price) did not repeat. Instead JUP buy quotes came in below the CoinGecko price at 5 of 7 sizes (entry premium -0.71% at $100).
+
+## 2026-12-14: chart fix
+- The exit curve's last x-axis label ("$100K") was clipped. Fixed by anchoring the first and last labels inward (commit 4eaee8c).
+
+## 2026-12-14 20:51 UTC (Dec 15 05:51 KST): final demo runs for Post 3
+- Plan, JUP $10K, 1% limit: round trip 0.40%, inside. Largest size inside 1%: $46.9K. 24h volume $1.77M. Report 8.6 s.
+- Plan, WIF $10K, 1% limit: round trip 1.68%, over. Largest size inside 1%: $4.3K. 24h volume $211.6K ($10K = 4.73%). Report 9.2 s.
+- JUP $100 entry premium -0.14% (buy quote slightly below the CoinGecko price).
+- Token checks for WIF: mint authority renounced, freeze none (Solana RPC); CoinGecko says no / no. They agree.
+- Wallet audit AVPKzX…qHg5: 105 holdings, 43 with no CoinGecko price. Quoted holdings $31.56M on paper vs $19.08M in one swap (39.55%). BONK $2.40M on paper, $83.9K in one swap (96.50%). GRASS: "No routes found". Built in 4.7 s.
+- Final smoke test:
+```
+JUP JUP price 0.1919203761 vol24 1765375 rt@1k 0.15 rt@10k 0.39 rt@100k 2.12 max@1% 46875 bisected jupImpact@1k 0.09/0.06 mintAuth none ms 8782
+WIF $WIF price 0.108504098 vol24 211586 rt@1k 0.62 rt@10k 1.68 rt@100k 11.53 max@1% 4375 bisected jupImpact@1k 0.04/0.59 mintAuth none ms 8867
+BONK Bonk price 0.000001838400786 vol24 207580 rt@1k 0.24 rt@10k 1.02 rt@100k 8.83 max@1% 9688 bisected jupImpact@1k 0.04/0.2 mintAuth none ms 8626
+PYTH PYTH price 0.04062220384 vol24 267800 rt@1k 0.63 rt@10k 1.84 rt@100k 15.72 max@1% 4000 bisected jupImpact@1k 0.53/0.1 mintAuth none ms 8807
+PENGU PENGU price 0.003061488346 vol24 465632 rt@1k 0.12 rt@10k 0.56 rt@100k 8.1 max@1% 30469 bisected jupImpact@1k 0/0.13 mintAuth none ms 8885
+rejects 111111 -> Not an SPL mint on Solana mainnet (checked via RPC)
+rejects EPjFWd -> USDC is the quote currency; pick another token
+audit 105 holdings, 43 unpriced, paper(quoted) 31550750 exit 19063694 haircut 39.58% noRoute 1 ms 5136
+CoinGecko calls 36 non-200 2 median ms 212 | Jupiter quotes 132 non-200 1
+```
+- Reading it: at $10K the smoke test shows JUP 0.39% and WIF 1.68%; the UI run minutes later showed JUP 0.40%. At $100K, PYTH costs 15.72%. 36 CoinGecko calls (2 non-200 on optional lookups), 132 Jupiter quotes (1 non-200, no route), median CoinGecko response 212 ms.
+- README screenshots refreshed from these runs.
